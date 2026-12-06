@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SME CNC Watch — #Research00008 Portfolio</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:1120px;margin:2rem auto;padding:0 1.2rem;color:#0f172a;background:#f8fafc}
+  h1{margin-bottom:.25rem} .sub{color:#475569;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:1.2rem 0}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:1rem}
+  .num{font-size:1.6rem;font-weight:700;color:#0f172a} .label{font-size:.82rem;color:#64748b}
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:1rem}
+  .chart{width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #e2e8f0}
+  th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid #e2e8f0}
+</style></head><body>
+  <h1>SME CNC Watch: Low-Data Predictive Maintenance</h1>
+  <p class="sub">Prepared for Purdue SURF #Research00008 (LAMM Lab) · Pure Python (Calculus + Linear Algebra + IE Cost Optimization)</p>
+  <div class="grid">
+    <div class="card"><div class="label">Reactive Run-to-Failure Cost</div><div class="num">$4140</div></div>
+    <div class="card"><div class="label">Fixed-Schedule Cost (Every 10 Runs)</div><div class="num">$4410</div></div>
+    <div class="card"><div class="label">Cost-Optimal AI (thr=0.15)</div><div class="num" style="color:#16a34a">$1685</div></div>
+    <div class="card"><div class="label">Savings vs Fixed Schedule</div><div class="num" style="color:#2563eb">61.8% ($2725)</div></div>
+  </div>
+  <div class="charts">
+    <div><h3>1. IE Cost-Optimal Threshold Sweep</h3><svg viewBox="0 0 540 260" class="chart">
+      <line x1="48" y1="212" x2="492" y2="212" stroke="#94a3b8"/>
+      <line x1="48" y1="48" x2="48" y2="212" stroke="#94a3b8"/>
+      <line x1="48" y1="62.9" x2="492" y2="62.9" stroke="#f97316" stroke-dasharray="5,4"/>
+      <text x="488" y="56.9" text-anchor="end" fill="#c2410c" font-size="11">Fixed Schedule ($4410)</text>
+      <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="48.0,152.0 75.8,155.0 103.5,142.5 131.2,131.5 159.0,105.0 186.7,92.5 214.5,84.5 242.2,86.1 270.0,86.1 297.8,72.0 325.5,72.0 353.2,72.0 381.0,72.0 408.8,72.0 436.5,72.0 464.2,72.0 492.0,72.0"/>
+      <circle cx="75.8" cy="155.0" r="5.5" fill="#16a34a"/>
+      <text x="83.8" y="147.0" fill="#15803d" font-size="11" font-weight="700">Optimal thr=0.15 ($1685)</text>
+      <text x="270.0" y="248" text-anchor="middle" fill="#475569" font-size="12">Fault Probability Threshold</text>
+      <text x="16" y="130.0" transform="rotate(-90 16 130.0)" text-anchor="middle" fill="#475569" font-size="12">Holdout Cost ($)</text>
+    </svg></div>
+    <div><h3>2. Holdout Risk Monitoring & Actual Faults</h3><svg viewBox="0 0 540 260" class="chart">
+      <line x1="48" y1="212" x2="492" y2="212" stroke="#94a3b8"/>
+      <line x1="48" y1="48" x2="48" y2="212" stroke="#94a3b8"/>
+      <line x1="48" y1="187.4" x2="492" y2="187.4" stroke="#16a34a" stroke-dasharray="5,4"/>
+      <text x="488" y="181.4" text-anchor="end" fill="#15803d" font-size="11">Trigger Maintenance (p ≥ 0.15)</text>
+      <polyline fill="none" stroke="#0f172a" stroke-width="1.8" points="48.0,208.4 54.8,208.4 61.7,206.2 68.5,202.0 75.3,197.0 82.2,205.9 89.0,203.4 95.8,204.0 102.6,192.0 109.5,197.3 116.3,198.7 123.1,187.2 130.0,187.6 136.8,172.6 143.6,166.9 150.5,148.0 157.3,148.5 164.1,164.8 171.0,129.2 177.8,141.4 184.6,211.8 191.4,211.7 198.3,211.7 205.1,211.7 211.9,211.6 218.8,211.4 225.6,211.3 232.4,211.2 239.3,210.7 246.1,210.8 252.9,210.0 259.8,209.3 266.6,210.7 273.4,208.7 280.2,208.6 287.1,207.1 293.9,205.4 300.7,205.4 307.6,203.9 314.4,199.4 321.2,199.7 328.1,202.5 334.9,204.8 341.7,198.2 348.6,198.7 355.4,196.2 362.2,172.3 369.0,185.7 375.9,154.4 382.7,173.1 389.5,161.6 396.4,162.4 403.2,166.2 410.0,147.2 416.9,148.8 423.7,211.7 430.5,211.6 437.4,211.6 444.2,211.7 451.0,211.2 457.8,211.6 464.7,211.4 471.5,210.6 478.3,211.3 485.2,210.6 492.0,210.8"/>
+      <circle cx="123.1" cy="187.2" r="3.5" fill="#dc2626"/><circle cx="136.8" cy="172.6" r="3.5" fill="#dc2626"/><circle cx="143.6" cy="166.9" r="3.5" fill="#dc2626"/><circle cx="164.1" cy="164.8" r="3.5" fill="#dc2626"/><circle cx="171.0" cy="129.2" r="3.5" fill="#dc2626"/><circle cx="280.2" cy="208.6" r="3.5" fill="#dc2626"/><circle cx="348.6" cy="198.7" r="3.5" fill="#dc2626"/><circle cx="375.9" cy="154.4" r="3.5" fill="#dc2626"/><circle cx="396.4" cy="162.4" r="3.5" fill="#dc2626"/>
+      <text x="270.0" y="248" text-anchor="middle" fill="#475569" font-size="12">Test Machining Runs (Red = Actual Fault)</text>
+      <text x="16" y="130.0" transform="rotate(-90 16 130.0)" text-anchor="middle" fill="#475569" font-size="12">Predicted Risk</text>
+    </svg></div>
+  </div>
+  <h3>Learned Sensor Weights (Standardized Features) & Confusion Matrix</h3>
+  <div class="charts">
+    <table><tr><th>Sensor Feature</th><th>Weight</th></tr><tr><td><code>spindle_load_pct</code></td><td>+0.450</td></tr><tr><td><code>vibration_rms_g</code></td><td>+0.863</td></tr><tr><td><code>temp_c</code></td><td>+0.565</td></tr><tr><td><code>acoustic_db</code></td><td>+0.164</td></tr></table>
+    <table><tr><th>Metric (thr=0.15)</th><th>Value</th></tr>
+      <tr><td>TP / FP / TN / FN</td><td>7 / 10 / 47 / 2</td></tr>
+      <tr><td>Fault Recall</td><td>77.8%</td></tr>
+      <tr><td>Alarm Precision</td><td>41.2%</td></tr>
+      <tr><td>Naive 0.50 Threshold Cost</td><td>$3725</td></tr>
+    </table>
+  </div>
+</body></html>

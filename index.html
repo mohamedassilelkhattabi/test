@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mohamed Assil El Khattabi — Purdue SURF 2027 Engineering Portfolio</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;max-width:980px;margin:2.5rem auto;padding:0 1.25rem;color:#0f172a;background:#f8fafc;line-height:1.55}
+    header{border-bottom:1px solid #cbd5e1;padding-bottom:1.2rem;margin-bottom:1.8rem}
+    h1{margin:0 0 .35rem;font-size:1.95rem}
+    .meta{color:#475569;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between}
+    .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;background:#eff6ff;color:#1d4ed8;margin-bottom:.6rem}
+    h2{margin:.2rem 0 .5rem;font-size:1.25rem}
+    ul{padding-left:1.15rem;color:#334155}
+    .links{margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap}
+    a.btn{text-decoration:none;font-weight:600;font-size:.9rem;padding:.55rem .9rem;border-radius:8px;background:#0f172a;color:#fff}
+    a.btn.alt{background:#e2e8f0;color:#0f172a}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mohamed Assil El Khattabi</h1>
+    <p class="meta">Industrial Engineering Transfer Applicant (Houston Community College → Fall 2027) · Calculus I–III &amp; Linear Algebra · Zero-Dependency Python Engineering Projects</p>
+  </header>
+
+  <section class="cards">
+    <article class="card">
+      <div>
+        <span class="tag">Purdue SURF #Research00008 · LAMM Lab</span>
+        <h2>1. SME CNC Watch: Low-Data Predictive Maintenance</h2>
+        <p>Built for small/medium manufacturers with limited labeled data (~220 CNC runs). Trains L2-regularized Logistic Regression from scratch via gradient descent and pairs it with Industrial Engineering cost-optimal thresholding.</p>
+        <ul>
+          <li><strong>Math used:</strong> Standardized feature vectors, sigmoid cross-entropy gradients, threshold cost sweep.</li>
+          <li><strong>Verified result:</strong> Cuts holdout maintenance + scrap cost from <strong>$4,410</strong> (fixed schedule) and <strong>$3,725</strong> (naive 0.50 AI) to <strong>$1,685</strong> (<strong>61.8% savings</strong>).</li>
+        </ul>
+      </div>
+      <div class="links">
+        <a class="btn" href="sme-cnc-watch/report.html">View Live SVG Report</a>
+        <a class="btn alt" href="sme-cnc-watch/README.md">Project README</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag">Purdue SURF #Research00041 · LPII Optical Tweezers</span>
+        <h2>2. Tweezer Force Lab: Sub-Pixel Particle Tracking</h2>
+        <p>Simulates noisy microscope video of protein-coated microspheres approaching a silicone-oil syringe wall across polysorbate concentrations (0.00%–0.10%), tracks sub-pixel centroids, and fits piconewton force curves.</p>
+        <ul>
+          <li><strong>Math used:</strong> Intensity-weighted moments, Equipartition Theorem trap calibration, 2×2 OLS regression.</li>
+          <li><strong>Verified result:</strong> <strong>0.0465 px</strong> tracking RMSE; captures <strong>14.61 pN → 3.02 pN</strong> sticking-force drop (<strong>R² = 0.969</strong>).</li>
+        </ul>
+      </div>
+      <div class="links">
+        <a class="btn" href="tweezer-force-lab/report.html">View Live SVG Report</a>
+        <a class="btn alt" href="tweezer-force-lab/README.md">Project README</a>
+      </div>
+    </article>
+  </section>
+</body>
+</html>
